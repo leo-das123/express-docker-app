@@ -6,10 +6,12 @@ exports.uploadProfileImage = (req, res) => {
         });
     }
 
+    const baseUrl = `${req.protocol}://${req.get("host")}`;
+
     res.status(200).json({
         success: true,
         message: "Image uploaded successfully",
         file: req.file.filename,
-        url: `http://localhost:5000/uploads/${req.file.filename}`
+        url: `${baseUrl}/uploads/${req.file.filename}`
     });
 };
